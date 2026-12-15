@@ -70,25 +70,25 @@ canvas {
 <div id="plot1">
 </div>
 <div id="demos">
-  <pre>chart.colormap(colormap.get_colormap(<select id="colormap_select" onchange="chart.colormap(colormap.get_colormap(this.value)).redrawImage(); chart.colorbar.update();"></select>)).redrawImage();</pre>
-  <pre>chart.aspect_ratio(<input type="text" value="null" name="aspect_ratio" onchange="chart.aspect_ratio(this.value).update()" />).update();</pre>
-  <pre>chart.dims({xmax: <input type="number" value="1" name="xmax" onchange="chart.dims({xmax: parseFloat(this.value)}).update()" />}).update(); // new xmax for 2d plot object</pre>
-  <pre>chart.show_grid(<input type="text" value="true" name="show_grid" onchange="chart.show_grid(this.value)" />); // grid off/on</pre>
-  <pre>chart.ztransform(<input type="text" value="log" name="ztransform" onchange="chart.ztransform(this.value).update()" />).update(); // do we like linear or sqrt color scale better?</pre>
+  <pre>chart.colormap(colormap.get_colormap(<select id="colormap_select"></select>)).redrawImage();</pre>
+  <pre>chart.aspect_ratio(<input type="text" value="null" name="aspect_ratio" />).update();</pre>
+  <pre>chart.dims({xmax: <input type="number" value="1" name="xmax" />}).update(); // new xmax for 2d plot object</pre>
+  <pre>chart.show_grid(<input type="text" value="true" name="show_grid" />); // grid off/on</pre>
+  <pre>chart.ztransform(<input type="text" value="log" name="ztransform" />).update(); // do we like linear or sqrt color scale better?</pre>
 </div>
 <script type="module">
   import { select } from "d3";
   import heatChartMultiMasked from "../src/heat-chart-multi-masked.js";
   import * as colormap from "../src/colormap.js";
 
-  var colormap_selector = document.getElementById('colormap_selector');
+  var colormap_select = document.getElementById('colormap_select');
   for (var m in colormap.colormap_data) {
     var new_option = document.createElement("option");
     new_option.value = m;
     new_option.text = m;
     colormap_select.add(new_option);
   }
-  
+
   colormap_select.value = "jet"; // default
 
   const chart = heatChartMultiMasked({margin: {bottom: 75}})
@@ -154,6 +154,23 @@ canvas {
         chart.options().series = [{"label": "first dataset", "color": "green"}, {"label": "second dataset"}];
         chart.options().legend = {show: true};
         chart.ztransform("log")
+
+      colormap_select.addEventListener("change", function () {
+        chart.colormap(colormap.get_colormap(this.value)).redrawImage();
+        chart.colorbar.update();
+      });
+      document.querySelector('input[name="aspect_ratio"]').addEventListener("change", function () {
+        chart.aspect_ratio(this.value).update();
+      });
+      document.querySelector('input[name="xmax"]').addEventListener("change", function () {
+        chart.dims({ xmax: parseFloat(this.value) }).update();
+      });
+      document.querySelector('input[name="show_grid"]').addEventListener("change", function () {
+        chart.show_grid(this.value);
+      });
+      document.querySelector('input[name="ztransform"]').addEventListener("change", function () {
+        chart.ztransform(this.value).update();
+      });
 
 // chart.target_ratio(1).update(); // changes aspect ratio!
 // var new_dims = chart.dims();
