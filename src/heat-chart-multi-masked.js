@@ -245,7 +245,8 @@ function heatChartMultiMasked(options_override) {
         .attr("width", width + options.margin.left + options.margin.right)
         .attr("height", height + options.margin.top + options.margin.bottom)
         .attr("class", "mainplot")
-        
+        .style("vertical-align","baseline")
+
       var mainview = svg
         .append("g")
           .attr("class", "mainview")
@@ -280,7 +281,7 @@ function heatChartMultiMasked(options_override) {
         .attr("class", "zoom box")
         .attr("width", width)
         .attr("height", height)
-        .style("visibility", "hidden")
+        .style("opacity", 0)
         .attr("pointer-events", "all")
         
       mainview.append("g")
@@ -437,13 +438,18 @@ function heatChartMultiMasked(options_override) {
         .attr("width", innerwidth)
         .attr("height", innerheight)
         .style("display", "inline-block")
+        .style("position", "relative")
         .style("width", innerwidth + "px")
         .style("height", innerheight + "px");
-        
+
       var colorbarCanvas = container.append("canvas")
         .attr("width", width)
         .attr("height", height)
         .attr("class", "colorbar")
+        .style("position", "absolute")
+        .style("left", "0px")
+        .style("top", "0px")
+        .style("box-sizing", "content-box")
         .style("width", width + "px")
         .style("height", height + "px")
         .style("padding-left", offset_left + "px")
@@ -457,6 +463,7 @@ function heatChartMultiMasked(options_override) {
       var svg = container
         .append("svg")
           .attr("class", "colorbar")
+          .style("vertical-align","baseline")
           .call(cb_zoom)
           .on("dblclick.zoom", null)
           .on("dblclick.resetzoom", null)
